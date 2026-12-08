@@ -1,0 +1,1490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sangguniang Kabaklaan Advent Calendar</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #0b3025;
+    --green-light: #14543b;
+    --red: #b92736;
+    --red-dark: #811c2a;
+    --gold: #e9bd65;
+    --white: #fffaf0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background:
+        radial-gradient(circle at top, #1a503b, transparent 50%),
+        linear-gradient(135deg, #061e18, #103b2d 55%, #061e18);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(#ffffff20 1px, transparent 1px);
+    background-size: 35px 35px;
+    z-index: -1;
+}
+
+/* SNOW */
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    opacity: .75;
+    pointer-events: none;
+    z-index: 100;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 45px 15px 25px;
+}
+
+.subtitle {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 5px;
+    font-weight: 600;
+}
+
+h1 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: clamp(42px, 8vw, 76px);
+    color: var(--gold);
+    text-shadow: 0 4px 20px #0008;
+    margin: 10px 0;
+}
+
+header p {
+    font-size: 13px;
+    color: #e4e8df;
+}
+
+/* MAIN */
+
+.container {
+    width: min(950px, 92%);
+    margin: auto;
+    padding-bottom: 70px;
+}
+
+.player-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #ffffff10;
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+    padding: 16px 20px;
+    margin-bottom: 25px;
+}
+
+.player-info strong {
+    color: var(--gold);
+}
+
+.score {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+/* CALENDAR */
+
+.calendar-heading {
+    text-align: center;
+    margin: 25px 0;
+    color: var(--gold);
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 34px;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 13px;
+    perspective: 1000px;
+}
+
+.door {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #c53b42, #851d2c);
+    box-shadow: 0 5px 0 #4c111c, 0 8px 15px #0004;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform .25s, box-shadow .25s;
+    transform-style: preserve-3d;
+    overflow: hidden;
+}
+
+.door:nth-child(3n+2) {
+    background: linear-gradient(145deg, #26724b, #10432e);
+}
+
+.door:nth-child(3n) {
+    background: linear-gradient(145deg, #b68a3b, #806020);
+}
+
+.door:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 0 20px #e9bd6580;
+}
+
+.door-number {
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 800;
+    color: white;
+    text-shadow: 0 2px 5px #0008;
+}
+
+.door::before {
+    content: "✦";
+    position: absolute;
+    top: 7px;
+    left: 9px;
+    color: #ffffff80;
+    font-size: 12px;
+}
+
+.door::after {
+    content: "✦";
+    position: absolute;
+    bottom: 7px;
+    right: 9px;
+    color: #ffffff80;
+    font-size: 12px;
+}
+
+.door.correct {
+    background: linear-gradient(145deg, #e8c879, #b58a36);
+    border-color: white;
+    box-shadow: 0 0 18px #e9bd6580;
+}
+
+.door.correct .door-number {
+    color: #173a29;
+}
+
+.checkmark {
+    position: absolute;
+    top: 5px;
+    right: 7px;
+    background: #14543b;
+    border-radius: 50%;
+    width: 23px;
+    height: 23px;
+    font-size: 14px;
+    display: grid;
+    place-items: center;
+    color: white;
+}
+
+.door.opening {
+    animation: doorOpen .5s ease;
+}
+
+@keyframes doorOpen {
+    0% { transform: rotateY(0); }
+    50% { transform: rotateY(-85deg); }
+    100% { transform: rotateY(0); }
+}
+
+/* PROGRESS */
+
+.progress-box {
+    margin: 25px 0 40px;
+    background: #ffffff10;
+    padding: 18px;
+    border-radius: 14px;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.progress-track {
+    height: 10px;
+    background: #ffffff20;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #e3ae4e, #fff0a6);
+    border-radius: 20px;
+    transition: width .4s;
+}
+
+/* LEADERBOARD */
+
+.leaderboard {
+    background: #ffffff0c;
+    border: 1px solid #e9bd6545;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.leaderboard h2 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 35px;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.leader-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 15px;
+    border-bottom: 1px solid #ffffff15;
+    font-size: 13px;
+    gap: 10px;
+}
+
+.leader-row:last-child {
+    border-bottom: none;
+}
+
+.leader-row.me {
+    background: #e9bd651b;
+    border: 1px solid #e9bd6560;
+    border-radius: 10px;
+}
+
+.rank {
+    color: var(--gold);
+    font-weight: 800;
+    width: 35px;
+}
+
+.leader-name {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.leader-score {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.empty {
+    text-align: center;
+    color: #ffffff80;
+    padding: 20px;
+    font-size: 13px;
+}
+
+/* MODALS */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 200;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal {
+    background: linear-gradient(145deg, #154634, #09271e);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 25px;
+    width: min(480px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 15px 50px #0008;
+    text-align: center;
+    animation: modalIn .3s ease;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(.9) translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal h2 {
+    font-family: 'Mountains of Christmas', cursive;
+    color: var(--gold);
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.modal p {
+    color: #e6e8df;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e9bd6580;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff12;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+input::placeholder {
+    color: #ffffff80;
+}
+
+input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 10px #e9bd6540;
+}
+
+.btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #eac778, #bd8c39);
+    color: #183626;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.close-btn {
+    background: #ffffff18;
+    color: white;
+    border: 1px solid #ffffff30;
+    margin-top: 10px;
+}
+
+/* IMAGE */
+
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 150px;
+    max-height: 65vh;
+    overflow: hidden;
+    border-radius: 13px;
+    margin: 15px 0;
+    border: 2px solid #e9bd6580;
+    background: #0b3025;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-wrapper img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 65vh;
+    object-fit: contain;
+    filter: blur(8px);
+    transition: filter .8s ease;
+}
+
+.image-wrapper img.revealed {
+    filter: blur(0);
+}
+
+.day-label {
+    color: var(--gold) !important;
+    font-weight: 700;
+    margin-bottom: 5px !important;
+}
+
+.question {
+    font-weight: 600;
+    color: white !important;
+    font-size: 15px !important;
+}
+
+.feedback {
+    min-height: 28px;
+    font-weight: 700;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.feedback.error {
+    color: #ff9292;
+}
+
+.feedback.success {
+    color: #a6f2b9;
+}
+
+.modal-actions {
+    margin-top: 5px;
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    width: 9px;
+    height: 12px;
+    z-index: 300;
+    pointer-events: none;
+    animation: confettiFall 1.8s ease-out forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translate(var(--x), 100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #ffffff80;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+    .calendar {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 9px;
+    }
+
+    header {
+        padding-top: 35px;
+    }
+
+    .modal {
+        padding: 20px;
+    }
+
+
+    .player-info {
+        font-size: 12px;
+    }
+}
+
+@media(max-width: 350px) {
+    .calendar {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* PRIVATE ADMIN POPUP */
+.admin-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(0, 10, 7, .82);
+    backdrop-filter: blur(8px);
+}
+
+.admin-overlay.hidden { display: none; }
+
+.admin-modal {
+    width: min(460px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #174a36, #09271f);
+    box-shadow: 0 18px 60px #0009, 0 0 25px #e9bd6520;
+    text-align: center;
+}
+
+.admin-modal h2 {
+    color: var(--gold);
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.admin-modal p {
+    color: #e4e8df;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.admin-modal input {
+    width: 100%;
+    padding: 13px 15px;
+    margin: 5px 0 14px;
+    border: 1px solid #e9bd6580;
+    border-radius: 10px;
+    outline: none;
+    background: #061e18;
+    color: white;
+    font: inherit;
+    text-align: center;
+}
+
+.admin-modal input:focus { border-color: var(--gold); }
+.admin-modal .btn { width: 100%; margin: 5px 0; }
+.admin-secondary { background: #ffffff18 !important; border: 1px solid #ffffff35 !important; }
+.admin-danger { background: linear-gradient(135deg, #b92736, #811c2a) !important; }
+.admin-message { min-height: 20px; color: #ffb0b0; font-size: 12px; margin: 2px 0 8px; }
+.admin-player-list { text-align: left; margin: 14px 0; }
+.admin-player-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #ffffff20;
+    font-size: 13px;
+}
+.admin-player-row span { overflow-wrap: anywhere; }
+.admin-delete {
+    flex: 0 0 auto;
+    border: 1px solid #ff929280;
+    border-radius: 8px;
+    padding: 6px 10px;
+    background: #b9273630;
+    color: #ffd6d6;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+}
+.admin-empty { color: #ffffffa0; text-align: center; padding: 15px 0; font-size: 13px; }
+
+
+</style>
+</head>
+
+<body>
+
+<!-- SNOW CONTAINER -->
+<div id="snow-container"></div>
+
+<header>
+    <div class="subtitle">✦ IT'S THE BEST TIME OF THE YEAR ✦</div>
+    <h1>SANGGUNIANG KABAKLAAN</h1>
+    <p>24 Days of Christmas • 24 SK HISTORY QUESTIONS • Anas Lo Yam epep?</p>
+</header>
+
+<main class="container">
+
+    <div class="player-info">
+        <div>🎄 Player: <strong id="playerName">Guest</strong></div>
+        <div class="score">⭐ Score: <span id="score">0</span>/24</div>
+    </div>
+
+    <h2 class="calendar-heading">Open open mo na besy 123 goeslyann</h2>
+
+    <section class="calendar" id="calendar"></section>
+
+    <div class="progress-box">
+        <div class="progress-text">
+            <span>🎁 Your Progress</span>
+            <span id="progressCount">0 / 24 completed</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <section class="leaderboard">
+        <h2>🏆 Christmas Leaderboard</h2>
+        <div id="leaderboardList"></div>
+    </section>
+
+</main>
+
+<footer>
+    SANGGUNIANG KABAKLAAN.
+    <br>✨Have a FUNKY GLITTER CHRISTMAS! 🎅
+</footer>
+
+<!-- LOGIN MODAL -->
+
+<div class="overlay" id="loginOverlay">
+    <div class="modal">
+        <h2>Effort Effort ako rito kaysa sa groupings.!</h2>
+        <p>
+            🎄 Merry Christmas Sangguniang Kabaklaan! 🎄
+            Onis Op Alis?.
+        </p>
+
+        <input
+            type="text"
+            id="nameInput"
+            placeholder="Onis Op Alis?..."
+            maxlength="25"
+            autocomplete="off"
+        >
+
+        <button class="btn" onclick="login()">LESGO 🎁</button>
+    </div>
+</div>
+
+<div class="admin-overlay hidden" id="adminPinOverlay">
+    <div class="admin-modal">
+        <h2>🎄 Admin Access</h2>
+        <p>Enter your private admin PIN to continue.</p>
+        <input type="password" id="adminPinInput" placeholder="Enter admin PIN" autocomplete="off" inputmode="numeric">
+        <div class="admin-message" id="adminPinMessage"></div>
+        <button class="btn" onclick="verifyAdminPin()">UNLOCK ADMIN</button>
+        <button class="btn admin-secondary" onclick="closeAdminPopups()">CANCEL</button>
+    </div>
+</div>
+
+<div class="admin-overlay hidden" id="adminDashboardOverlay">
+    <div class="admin-modal">
+        <h2>🎅 Admin Dashboard</h2>
+        <p>Manage the players saved in the online leaderboard.</p>
+        <div class="admin-player-list" id="adminPlayerList"></div>
+        <button class="btn admin-danger" onclick="resetLocalLeaderboard()">RESET ALL PLAYERS</button>
+        <button class="btn admin-secondary" onclick="closeAdminPopups()">CLOSE</button>
+    </div>
+</div>
+
+
+<!-- QUESTION MODAL -->
+
+<div class="overlay hidden" id="questionOverlay">
+    <div class="modal">
+
+        <h2>QUESTION FOR THE SK CULTURE! 🎄</h2>
+
+        <p class="day-label" id="dayLabel">DAY 1</p>
+
+        <div class="image-wrapper">
+            <img id="mysteryImage" src="" alt="Christmas mystery image">
+        </div>
+
+        <p class="question" id="questionText"></p>
+
+        <input
+            type="text"
+            id="answerInput"
+            placeholder="Type your answer here..."
+            autocomplete="off"
+        >
+
+        <div class="feedback" id="feedback"></div>
+
+        <div class="modal-actions">
+            <button class="btn" id="submitButton" onclick="checkAnswer()">
+                GOESLYANN
+            </button>
+
+            <button class="btn close-btn" onclick="closeQuestion()">
+                CLOSE
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script type="module">
+
+
+
+const triviaData = [
+
+{
+    day: 1,
+    imageUrl: "day1.jpg",
+    question: "What's in the picture?",
+    keywords: ["di sabay", "we cant stop now", "To my home girls here with the big butts", "ayos be", "sayaw", "dancing"]
+},
+
+{
+    day: 2,
+    imageUrl: "day2.jpg",
+    question: "What's in the picture?",
+    keywords: ["nakaw", "nakaw payong", "harvest", "payong"]
+},
+
+{
+    day: 3,
+    imageUrl: "day3.jpg",
+    question: "What's in the picture?",
+    keywords: ["Lost Media", "di nag record", "what was I made for", "MV", "music video", "effort"]
+},
+
+{
+    day: 4,
+    imageUrl: "day4.jpg",
+    question: "What's in the picture?",
+    keywords: ["dancing to supershy", "super shy", "dance", "intermission number", "daevelyn", "dominic"]
+},
+
+{
+    day: 5,
+    imageUrl: "day5.jpg",
+    question: "What's in the picture?",
+    keywords: ["Wonyoung", "Wonyoung Dress", "Dress"]
+},
+
+{
+    day: 6,
+    imageUrl: "day6.jpg",
+    question: "What's in the picture?💩",
+    keywords: ["tae", "mga mukhang tae", "mabaho", "mababahong mukha", "mukha", "muka", "2024"]
+},
+
+{
+    day: 7,
+    imageUrl: "day7.jpg",
+    question: "THIS ICONIC SK EVENT",
+    keywords: ["sinisend", "cynthia", "pinasa", "away", "Queen", "Nag away"]
+},
+
+{
+    day: 8,
+    imageUrl: "day8.jpg",
+    question: "What happened here?😯",
+    keywords: ["sugod", "peren", "nanay", "nanay ni peren"]
+},
+
+{
+    day: 9,
+    imageUrl: "day9.jpg",
+    question: "What's in the picture?",
+    keywords: ["Rough", "magaspang", "gfriend", "Rough MV", "MV"]
+},
+
+{
+    day: 10,
+    imageUrl: "day10.jpg",
+    question: "What's in the picture?😍",
+    keywords: ["Levis", "cause I know you", "dancing on your levis", "jm", "Dancing Jm", "Dancing"]
+},
+
+{
+    day: 11,
+    imageUrl: "day11.jpg",
+    question: "THIS SK HISTORY",
+    keywords: ["met gala", "met", "gala"]
+},
+
+{
+    day: 12,
+    imageUrl: "day12.jpg",
+    question: "What's in the picture?😍😍👏🏾",
+    keywords: ["nakaw", "harvest", "harvesting"]
+},
+
+{
+    day: 13,
+    imageUrl: "day13.jpg",
+    question: "What's in the picture??",
+    keywords: ["mermaid", "rylle", "mermaid rylle", "surprise"]
+},
+
+{
+    day: 14,
+    imageUrl: "day14.jpg",
+    question: "What's in the picture?",
+    keywords: ["fight", "sabunutan", "fighting", "vs", "rylle vs jm", "rylle", "jm"]
+},
+
+{
+    day: 15,
+    imageUrl: "day15.jpg",
+    question: "What's in the picture?",
+    keywords: ["aray", "keme", "recreation", "keme lang bhie"]
+},
+
+{
+    day: 16,
+    imageUrl: "day16.jpg",
+    question: "What's in the picture?",
+    keywords: ["adelfa", "ribbon", "tanggal"]
+},
+
+{
+    day: 17,
+    imageUrl: "day17.jpg",
+    question: "What's in the picture?",
+    keywords: ["dugyot", "basura", "kalat", "kakagising", "sleep over"]
+},
+
+{
+    day: 18,
+    imageUrl: "day18.jpg",
+    question: "What's in the picture?",
+    keywords: ["ashley", "jane", "bahay", "punta", "ashley jane"]
+},
+
+{
+    day: 19,
+    imageUrl: "day19.jpg",
+    question: "What's in the picture?",
+    keywords: ["birthday", "jm", "happy birthday", "ome tv"]
+},
+
+{
+    day: 20,
+    imageUrl: "day20.jpg",
+    question: "What's in the picture??",
+    keywords: ["coachella", "sk", "sk coachella"]
+},
+
+{
+    day: 21,
+    imageUrl: "day21.jpg",
+    question: "What's in the picture??",
+    keywords: ["buhok", "nanay", "hawak buhok", "lola"]
+},
+
+{
+    day: 22,
+    imageUrl: "day22.jpg",
+    question: "What's in the picture?",
+    keywords: ["luga", "airpods", "earphone", "madumi", "rylle"]
+},
+
+{
+    day: 23,
+    imageUrl: "day23.jpg",
+    question: "What's in the picture?",
+    keywords: ["rylle", "suka", "sumuka", "daan", "inuman", "pretty"]
+},
+
+{
+    day: 24,
+    imageUrl: "day24.jpg",
+    question: "What's in the picture?",
+    keywords: ["sk", "picnic", "sangguniang kabaklaan"]
+}
+
+];
+
+
+/* =====================================================
+   2. LOCAL STORAGE SYSTEM
+   ===================================================== */
+
+/* =====================================================
+   2. FIREBASE ONLINE DATABASE SYSTEM
+   ===================================================== */
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBIwzvueiKLM935HwdJmWLyjJE0eQ1x39c",
+    authDomain: "sk-advent-calendar.firebaseapp.com",
+    projectId: "sk-advent-calendar",
+    storageBucket: "sk-advent-calendar.firebasestorage.app",
+    messagingSenderId: "195993713667",
+    appId: "1:195993713667:web:6d5ac055a2375236872236",
+    measurementId: "G-M5HG067Q1X"
+};
+
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const PLAYERS_COL = "sk_advent_players";
+
+const CURRENT_KEY = "christmas_advent_current_player_v1";
+
+let players = {};
+let currentPlayer = null;
+let selectedDay = null;
+let wrongAttempts = 0;
+let playersLoaded = false;
+let resolvePlayersReady;
+const playersReady = new Promise(resolve => {
+    resolvePlayersReady = resolve;
+});
+const MAX_WRONG_ATTEMPTS = 3;
+
+async function savePlayerToCloud(playerId) {
+    if (!playerId || !players[playerId]) {
+        throw new Error("Player data is missing.");
+    }
+
+    // Save only after the first Firestore snapshot has loaded, so an existing
+    // player's progress is not accidentally overwritten by an empty local object.
+    await playersReady;
+    await setDoc(doc(db, PLAYERS_COL, playerId), players[playerId]);
+}
+
+function getPlayer() {
+    return players[currentPlayer];
+}
+
+
+/* =====================================================
+   3. LOGIN SYSTEM
+   ===================================================== */
+
+window.login = async function() {
+    const name = document.getElementById("nameInput").value.trim();
+
+    if (!name) {
+        alert("Please enter your name first! 🎄");
+        return;
+    }
+
+    const button = document.querySelector("#loginOverlay .btn");
+    button.disabled = true;
+    button.textContent = "PLEASE WAIT...";
+
+    try {
+        // Wait until Firebase has returned the shared player list.
+        await playersReady;
+
+        const playerId = name.toLowerCase().trim();
+        if (!players[playerId]) {
+            players[playerId] = {
+                name: name,
+                score: 0,
+                completed: [],
+                failed: [],
+                attempts: {}
+            };
+        }
+
+        // Keep existing progress if this name already exists in Firestore.
+        const player = players[playerId];
+        player.name = player.name || name;
+        if (!Array.isArray(player.completed)) player.completed = [];
+        if (!Array.isArray(player.failed)) player.failed = [];
+        if (!player.attempts || typeof player.attempts !== "object") player.attempts = {};
+        player.score = player.completed.length;
+
+        currentPlayer = playerId;
+        await savePlayerToCloud(playerId);
+        localStorage.setItem(CURRENT_KEY, playerId);
+
+        document.getElementById("loginOverlay").classList.add("hidden");
+        updateInterface();
+    } catch (err) {
+        console.error("Login / Firebase error:", err);
+        alert("Hindi makapag-connect sa online leaderboard. Check your internet connection and Firebase Firestore Rules, then try again.\n\n" + (err.message || err));
+    } finally {
+        button.disabled = false;
+        button.textContent = "LESGO 🎁";
+    }
+};
+
+document.getElementById("nameInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") window.login();
+});
+
+
+/* =====================================================
+   4. REAL-TIME SYNC & AUTOMATIC LOGIN ON REFRESH
+   ===================================================== */
+
+function initialize() {
+    const savedPlayer = localStorage.getItem(CURRENT_KEY);
+    if (savedPlayer) {
+        currentPlayer = savedPlayer;
+    }
+
+    // Real-time listener mula sa Firebase Firestore
+    onSnapshot(collection(db, PLAYERS_COL), (snapshot) => {
+        const updatedPlayers = {};
+        snapshot.forEach((docSnap) => {
+            updatedPlayers[docSnap.id] = docSnap.data();
+        });
+        players = updatedPlayers;
+        if (!playersLoaded) {
+            playersLoaded = true;
+            resolvePlayersReady();
+        }
+
+        if (currentPlayer && players[currentPlayer]) {
+            document.getElementById("loginOverlay").classList.add("hidden");
+            updateInterface();
+        } else if (currentPlayer && !players[currentPlayer]) {
+            // Kapag na-delete ng admin ang player online
+            currentPlayer = null;
+            localStorage.removeItem(CURRENT_KEY);
+            document.getElementById("loginOverlay").classList.remove("hidden");
+            renderCalendar();
+            renderLeaderboard();
+        } else {
+            document.getElementById("loginOverlay").classList.remove("hidden");
+            renderLeaderboard();
+        }
+
+        if (!document.getElementById("adminDashboardOverlay").classList.contains("hidden")) {
+            renderAdminPlayers();
+        }
+    }, (error) => {
+        console.error("Firebase listener error:", error);
+        if (!playersLoaded) {
+            playersLoaded = true;
+            resolvePlayersReady();
+            document.getElementById("loginOverlay").classList.remove("hidden");
+            const message = document.getElementById("loginOverlay").querySelector("p");
+            message.textContent = "Firebase connection failed. Check your Firestore Database Rules and internet connection, then refresh.";
+        }
+        alert("Firebase error: " + (error.message || error));
+    });
+
+    createSnow();
+    renderCalendar();
+    renderLeaderboard();
+}
+
+initialize();
+
+
+/* =====================================================
+   5. CALENDAR GENERATOR
+   ===================================================== */
+
+function renderCalendar() {
+    const calendar = document.getElementById("calendar");
+    calendar.innerHTML = "";
+
+    triviaData.forEach(item => {
+        const door = document.createElement("button");
+        door.className = "door";
+        door.type = "button";
+        door.dataset.day = item.day;
+
+        const number = document.createElement("span");
+        number.className = "door-number";
+        number.textContent = item.day;
+        door.appendChild(number);
+
+        if (currentPlayer && players[currentPlayer]) {
+            const player = getPlayer();
+
+            if ((player.completed || []).includes(item.day)) {
+                door.classList.add("correct");
+                const check = document.createElement("span");
+                check.className = "checkmark";
+                check.textContent = "✓";
+                door.appendChild(check);
+            } else if ((player.failed || []).includes(item.day) || Number((player.attempts || {})[item.day] || 0) >= MAX_WRONG_ATTEMPTS) {
+                door.style.background = "#54232b";
+                door.style.borderColor = "#ff7777";
+                const cross = document.createElement("span");
+                cross.className = "checkmark";
+                cross.textContent = "✕";
+                cross.style.background = "#a52635";
+                door.appendChild(cross);
+            }
+        }
+
+        door.addEventListener("click", () => openQuestion(item.day));
+        calendar.appendChild(door);
+    });
+}
+
+
+/* =====================================================
+   6. OPEN QUESTION MODAL
+   ===================================================== */
+
+function openQuestion(day) {
+    if (!currentPlayer || !players[currentPlayer]) return;
+
+    selectedDay = day;
+    const player = getPlayer();
+    if (!Array.isArray(player.completed)) player.completed = [];
+    if (!Array.isArray(player.failed)) player.failed = [];
+    if (!player.attempts || typeof player.attempts !== "object") player.attempts = {};
+
+    const item = triviaData.find(q => q.day === day);
+    if (!item) return;
+
+    wrongAttempts = Number(player.attempts[day] || 0);
+    const alreadyCorrect = player.completed.includes(day);
+    const alreadyFailed = player.failed.includes(day) || wrongAttempts >= MAX_WRONG_ATTEMPTS;
+    const alreadyFinished = alreadyCorrect || alreadyFailed;
+
+    if (alreadyFailed && !player.failed.includes(day)) {
+        player.failed.push(day);
+        savePlayerToCloud(currentPlayer);
+    }
+
+    const image = document.getElementById("mysteryImage");
+    image.onerror = null;
+    image.classList.toggle("revealed", alreadyFinished);
+    const fileName = item.imageUrl.split("/").pop();
+    const imageCandidates = ["images/" + fileName, fileName];
+    let imageAttempt = 0;
+    image.onerror = () => {
+        imageAttempt++;
+        if (imageAttempt < imageCandidates.length) {
+            image.src = imageCandidates[imageAttempt];
+        } else {
+            image.onerror = null;
+            image.src = "https://placehold.co";
+        }
+    };
+    image.src = imageCandidates[0];
+
+    document.getElementById("dayLabel").textContent = "DAY " + day;
+    document.getElementById("questionText").textContent = item.question;
+    document.getElementById("answerInput").value = "";
+    document.getElementById("answerInput").disabled = alreadyFinished;
+
+    const feedback = document.getElementById("feedback");
+    const submit = document.getElementById("submitButton");
+
+    if (alreadyFinished) {
+        image.classList.add("revealed");
+        if (alreadyCorrect) {
+            feedback.textContent = "✓ Already completed! Great job! 🎉";
+            feedback.className = "feedback success";
+            submit.textContent = "CORRECT ✓";
+        } else {
+            feedback.textContent = "❌ Already used your attempt! Answer: " + item.keywords.join(" / ");
+            feedback.className = "feedback error";
+            submit.textContent = "ATTEMPT USED ✕";
+        }
+        submit.disabled = true;
+        submit.style.opacity = ".6";
+        document.getElementById("answerInput").disabled = true;
+    } else {
+        feedback.textContent = "";
+        feedback.className = "feedback";
+        submit.disabled = false;
+        submit.textContent = "GOESLYANN";
+        submit.style.opacity = "1";
+    }
+
+    document.getElementById("questionOverlay").classList.remove("hidden");
+    setTimeout(() => {
+        if (!alreadyFinished) document.getElementById("answerInput").focus();
+    }, 150);
+}
+
+document.getElementById("answerInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") window.checkAnswer();
+});
+
+
+/* =====================================================
+   7. SMART KEYWORD CHECKER
+   ===================================================== */
+
+window.checkAnswer = async function() {
+    if (!currentPlayer || selectedDay === null) return;
+
+    const item = triviaData.find(q => q.day === selectedDay);
+    const player = getPlayer();
+    if (!item || !player) return;
+
+    if (!Array.isArray(player.completed)) player.completed = [];
+    if (!Array.isArray(player.failed)) player.failed = [];
+    if (!player.attempts || typeof player.attempts !== "object") player.attempts = {};
+
+    if (player.completed.includes(selectedDay) || player.failed.includes(selectedDay)) return;
+
+    wrongAttempts = Number(player.attempts[selectedDay] || 0);
+    if (wrongAttempts >= MAX_WRONG_ATTEMPTS) {
+        if (!player.failed.includes(selectedDay)) player.failed.push(selectedDay);
+        await savePlayerToCloud(currentPlayer);
+        openQuestion(selectedDay);
+        updateInterface();
+        return;
+}
+const answer = document.getElementById("answerInput").value
+.toLowerCase().normalize("NFD")
+.replace(/[\u0300-\u036f]/g, "")
+.replace(/[^a-z0-9\s]/g, " ")
+.replace(/\s+/g, " ").trim();
+if (!answer) {
+showFeedback("Please type your answer first! 🎄", "error");
+return;
+}
+const matched = item.keywords.some(keyword => {
+const normalizedKeyword = keyword.toLowerCase().normalize("NFD")
+.replace(/[\u0300-\u036f]/g, "")
+.replace(/[^a-z0-9\s]/g, " ")
+.replace(/\s+/g, " ").trim();
+if (!normalizedKeyword) return false;
+const escaped = normalizedKeyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+return new RegExp("(^|\\s)" + escaped + "(?=\\s|$)").test(answer);
+});
+const submit = document.getElementById("submitButton");
+const answerInput = document.getElementById("answerInput");
+if (matched) {
+if (!player.completed.includes(selectedDay)) player.completed.push(selectedDay);
+player.failed = player.failed.filter(day => day !== selectedDay);
+player.score = player.completed.length;
+await savePlayerToCloud(currentPlayer);
+document.getElementById("mysteryImage").classList.add("revealed");
+showFeedback("🎉 GALING NI BES! You got 1 point! 🎄", "success");
+answerInput.disabled = true;
+submit.disabled = true;
+submit.textContent = "CORRECT ✓";
+submit.style.opacity = ".6";
+updateInterface();
+createConfetti();
+} else {
+wrongAttempts++;
+player.attempts[selectedDay] = wrongAttempts;
+if (wrongAttempts >= MAX_WRONG_ATTEMPTS) {
+if (!player.failed.includes(selectedDay)) player.failed.push(selectedDay);
+await savePlayerToCloud(currentPlayer);
+document.getElementById("mysteryImage").classList.add("revealed");
+showFeedback("❌ 3 ANYLYN KA MI! Correct answer: " + item.keywords.join(" / "), "error");
+answerInput.disabled = true;
+submit.disabled = true;
+submit.textContent = "ATTEMPT USED ✕";
+submit.style.opacity = ".6";
+updateInterface();
+} else {
+await savePlayerToCloud(currentPlayer);
+showFeedback("❌ ANY ANY KA BESY! " + (MAX_WRONG_ATTEMPTS - wrongAttempts) + " attempt(s) left!", "error");
+}
+}
+};
+function showFeedback(message, type) {
+const feedback = document.getElementById("feedback");
+feedback.textContent = message;
+feedback.className = "feedback " + type;
+}
+/* =====================================================
+8. CLOSE QUESTION
+===================================================== */
+window.closeQuestion = function() {
+document.getElementById("questionOverlay").classList.add("hidden");
+selectedDay = null;
+renderCalendar();
+};
+/* =====================================================
+9. UPDATE SCORE AND PROGRESS
+===================================================== */
+function updateInterface() {
+if (!currentPlayer || !players[currentPlayer]) return;
+const player = getPlayer();
+document.getElementById("playerName").textContent = player.name;
+document.getElementById("score").textContent = player.score;
+document.getElementById("progressCount").textContent = (player.completed || []).length + " / 24 completed";
+const percentage = ((player.completed || []).length / 24) * 100;
+document.getElementById("progressFill").style.width = percentage + "%";
+renderCalendar();
+renderLeaderboard();
+}
+/* =====================================================
+10. ONLINE LEADERBOARD
+===================================================== */
+function renderLeaderboard() {
+const leaderboard = document.getElementById("leaderboardList");
+leaderboard.innerHTML = "";
+const allPlayers = Object.values(players);
+allPlayers.sort((a, b) => {
+if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
+return (a.name || "").localeCompare(b.name || "");
+});
+if (allPlayers.length === 0) {
+leaderboard.innerHTML = 'No players yet. Be the first to play! 🎅';
+return;
+}
+allPlayers.forEach((player, index) => {
+const row = document.createElement("div");
+row.className = "leader-row";
+if (currentPlayer && (player.name || "").toLowerCase() === currentPlayer) {
+row.classList.add("me");
+}
+const rank = document.createElement("span");
+rank.className = "rank";
+if (index === 0) rank.textContent = "🥇";
+else if (index === 1) rank.textContent = "🥈";
+else if (index === 2) rank.textContent = "🥉";
+else rank.textContent = "#" + (index + 1);
+const name = document.createElement("span");
+name.className = "leader-name";
+name.textContent = player.name + (currentPlayer === (player.name || "").toLowerCase() ? " (You)" : "");
+const score = document.createElement("span");
+score.className = "leader-score";
+score.textContent = (player.score || 0) + " / 24";
+row.appendChild(rank);
+row.appendChild(name);
+row.appendChild(score);
+leaderboard.appendChild(row);
+});
+}
+/* =====================================================
+11. SNOWFLAKE ANIMATION
+===================================================== */
+function createSnow() {
+const container = document.getElementById("snow-container");
+const symbols = ["❄", "❅", "❆", "•"];
+for (let i = 0; i < 35; i++) {
+const snow = document.createElement("div");
+snow.className = "snowflake";
+snow.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+snow.style.left = Math.random() * 100 + "vw";
+snow.style.fontSize = (Math.random() * 13 + 9) + "px";
+snow.style.animationDuration = (Math.random() * 9 + 7) + "s";
+snow.style.animationDelay = (Math.random() * 10) + "s";
+container.appendChild(snow);
+}
+}
+/* =====================================================
+12. CONFETTI CELEBRATION
+===================================================== */
+function createConfetti() {
+const colors = ["#e9bd65", "#ffffff", "#d83242", "#3dbb78", "#f6df9c"];
+for (let i = 0; i < 65; i++) {
+const piece = document.createElement("div");
+piece.className = "confetti";
+piece.style.left = Math.random() * 100 + "vw";
+piece.style.top = "-15px";
+piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+piece.style.setProperty("--x", (Math.random() * 300 - 150) + "px");
+piece.style.animationDelay = Math.random() * .5 + "s";
+document.body.appendChild(piece);
+setTimeout(() => piece.remove(), 2500);
+}
+}
+/* =====================================================
+13. CLOUD ADMIN ACCESS (Ctrl + Shift + A)
+===================================================== */
+const LOCAL_ADMIN_PIN = "0702";
+document.addEventListener("keydown", function (event) {
+const target = event.target;
+const typing = target && (
+target.tagName === "INPUT" ||
+target.tagName === "TEXTAREA" ||
+target.isContentEditable
+);
+if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "a" && !typing) {
+event.preventDefault();
+openAdminPinPopup();
+}
+});
+function openAdminPinPopup() {
+document.getElementById("adminPinInput").value = "";
+document.getElementById("adminPinMessage").textContent = "";
+document.getElementById("adminPinOverlay").classList.remove("hidden");
+setTimeout(() => document.getElementById("adminPinInput").focus(), 50);
+}
+window.verifyAdminPin = function() {
+const entered = document.getElementById("adminPinInput").value;
+if (entered !== LOCAL_ADMIN_PIN) {
+document.getElementById("adminPinMessage").textContent = "Incorrect PIN. Please try again.";
+document.getElementById("adminPinInput").select();
+return;
+}
+document.getElementById("adminPinOverlay").classList.add("hidden");
+renderAdminPlayers();
+document.getElementById("adminDashboardOverlay").classList.remove("hidden");
+};
+document.getElementById("adminPinInput").addEventListener("keydown", function (event) {
+if (event.key === "Enter") window.verifyAdminPin();
+});
+window.closeAdminPopups = function() {
+document.getElementById("adminPinOverlay").classList.add("hidden");
+document.getElementById("adminDashboardOverlay").classList.add("hidden");
+};
+function renderAdminPlayers() {
+const list = document.getElementById("adminPlayerList");
+list.innerHTML = "";
+const entries = Object.entries(players);
+if (!entries.length) {
+list.innerHTML = 'No saved players yet.';
+return;
+}
+entries.sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
+entries.forEach(([id, player]) => {
+const row = document.createElement("div");
+row.className = "admin-player-row";
+const label = document.createElement("span");
+label.textContent = `${player.name || id} — ${player.score || 0}/24`;
+const remove = document.createElement("button");
+remove.className = "admin-delete";
+remove.textContent = "DELETE";
+remove.onclick = () => deleteCloudPlayer(id);
+row.appendChild(label);
+row.appendChild(remove);
+list.appendChild(row);
+});
+}
+async function deleteCloudPlayer(playerId) {
+const player = players[playerId];
+if (!player) return;
+if (!confirm(`Delete ${player.name || playerId} from the online leaderboard?`)) return;
+await deleteDoc(doc(db, PLAYERS_COL, playerId));
+}
+window.resetLocalLeaderboard = async function() {
+    if (!confirm("Delete ALL online players and scores? This cannot be undone.")) return;
+
+    const ids = Object.keys(players);
+    for (const id of ids) {
+        await deleteDoc(doc(db, PLAYERS_COL, id));
+    }
+};
+</script>
+</body>
+</html>
